@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard Operasi PPS SK Chicha Menyabong</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --primary: #1a73e8;
+      --primary-soft: #e3f2ff;
+      --danger: #d93025;
+      --text: #222;
+      --muted: #666;
+      --border: #dde3f0;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      padding: 1rem 1.2rem 0.5rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    header p {
+      margin: 0.25rem 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    main {
+      padding: 0 1rem 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 0.75rem 0.9rem;
+      margin-top: 0.75rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      border: 1px solid var(--border);
+    }
+
+    .card h2 {
+      margin: 0 0 0.4rem;
+      font-size: 1rem;
+    }
+
+    .card small {
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    /* Kad jumlah total */
+    .summary-main {
+      background: #e0f2ff;
+      border-radius: 12px;
+      padding: 0.75rem 0.8rem;
+      margin-bottom: 0.55rem;
+    }
+    .summary-main-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #2563eb;
+      font-weight: 600;
+    }
+    .summary-main-value {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin: 0.1rem 0 0.1rem;
+    }
+    .summary-main-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .summary-card {
+      background: var(--primary-soft);
+      border-radius: 10px;
+      padding: 0.6rem 0.7rem;
+    }
+
+    .summary-card strong {
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    .summary-card span {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .summary-card small {
+      display: block;
+      font-size: 0.7rem;
+    }
+
+    .capacity-bar {
+      margin-top: 0.5rem;
+    }
+
+    .capacity-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .capacity-track {
+      margin-top: 0.25rem;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      overflow: hidden;
+    }
+
+    .capacity-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0;
+      transition: width 0.3s ease;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 0.45rem 0.6rem;
+      margin-top: 0.5rem;
+      align-items: flex-start;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      font-size: 0.75rem;
+      margin-bottom: 0.1rem;
+      color: #444;
+    }
+
+    input, select, textarea {
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.45rem;
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px rgba(26,115,232,0.15);
+    }
+
+    textarea {
+      min-height: 60px;
+      resize: vertical;
+    }
+
+    .form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.25rem;
+    }
+
+    button {
+      border-radius: 999px;
+      border: none;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px dashed var(--border);
+      color: var(--muted);
+    }
+
+    .muted {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .table-wrapper {
+      margin-top: 0.5rem;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      min-width: 650px;
+    }
+
+    th, td {
+      padding: 0.35rem 0.4rem;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th {
+      background: #f3f4f6;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+
+    th.sticky-col, td.sticky-col {
+      position: sticky;
+      left: 0;
+      background: #f9fafb;
+      text-align: left;
+      z-index: 1;
+    }
+
+    tr:nth-child(even) td {
+      background: #f9fafb;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+      margin-top: 0.5rem;
+      font-size: 0.75rem;
+    }
+
+    .filter-row input {
+      max-width: 160px;
+    }
+
+    .note {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    @media (min-width: 800px) {
+      header h1 {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>PPS SK Chicha Menyabong – Dashboard & Rekod</h1>
+  <p>Rekod kronologi, status semasa, kapasiti mangsa & lawatan pelawat (PPS Jajahan Kota Bharu)</p>
+</header>
+
+<main>
+  <!-- Ringkasan Semasa -->
+  <section class="card" id="summaryCard">
+    <h2>Status Semasa PPS</h2>
+    <small>Data diambil daripada rekod terkini (kemas kini terakhir).</small>
+
+    <!-- KAD JUMLAH TOTAL -->
+    <div class="summary-main">
+      <div class="summary-main-title">Jumlah Mangsa Keseluruhan</div>
+      <div class="summary-main-value" id="summaryTotalMangsa">-</div>
+      <div class="summary-main-sub">
+        Dewasa: <span id="summaryTotalDewasa">-</span> ·
+        Kanak-kanak: <span id="summaryTotalKanak">-</span> ·
+        Bayi: <span id="summaryTotalBayi">-</span> ·
+        WE/OKU/Ibu: <span id="summaryTotalKhas">-</span>
+      </div>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <strong>Jumlah Keluarga</strong>
+        <span id="summaryKeluarga">-</span>
+        <small>KIR semasa di PPS</small>
+      </div>
+      <div class="summary-card">
+        <strong>Jumlah Mangsa</strong>
+        <span id="summaryMangsa">-</span>
+        <small>Semua kategori</small>
+      </div>
+      <div class="summary-card">
+        <strong>Dewasa</strong>
+        <span id="summaryDewasa">-</span>
+        <small><span id="summaryDewasaL">-</span> L • <span id="summaryDewasaP">-</span> P</small>
+      </div>
+      <div class="summary-card">
+        <strong>Kanak-kanak & Bayi</strong>
+        <span id="summaryKanakBayi">-</span>
+        <small><span id="summaryKanakL">-</span>L + <span id="summaryKanakP">-</span>P • Bayi <span id="summaryBayi">-</span></small>
+      </div>
+      <div class="summary-card">
+        <strong>Kategori Khas</strong>
+        <span id="summaryKhas">-</span>
+        <small>WE: <span id="summaryWE">-</span> • OKU: <span id="summaryOKU">-</span> • Ibu Mengandung: <span id="summaryIbu">-</span></small>
+      </div>
+    </div>
+
+    <div class="capacity-bar">
+      <div class="capacity-bar-label">
+        <span>Kapasiti PPS (orang)</span>
+        <span><span id="summaryCapText">Tetapkan di bawah</span></span>
+      </div>
+      <div class="capacity-track">
+        <div class="capacity-fill" id="capacityFill"></div>
+      </div>
+      <div class="capacity-bar-label">
+        <span>0</span>
+        <span id="capacityPercent">0% penggunaan</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tetapan & Pengurusan Fail -->
+  <section class="card">
+    <h2>Tetapan Kapasiti & Sumber Data (Mangsa)</h2>
+    <div class="filter-row">
+      <div class="form-group">
+        <label for="capacityInput">Kapasiti Maksimum PPS (orang)</label>
+        <input type="number" id="capacityInput" min="0" placeholder="Contoh: 320" />
+      </div>
+      <button class="btn-secondary" id="btnSaveCapacity">Simpan Kapasiti</button>
+    </div>
+
+    <div class="filter-row">
+      <div class="form-group">
+        <label for="csvFile">Import CSV Rekod Mangsa (dari komputer)</label>
+        <input type="file" id="csvFile" accept=".csv" />
+      </div>
+      <button class="btn-secondary" id="btnImportCsv">Import CSV</button>
+      <button class="btn-secondary" id="btnExportCsv">Eksport CSV</button>
+      <button class="btn-danger" id="btnClearAll">Padam Semua Data Mangsa</button>
+    </div>
+
+    <div class="filter-row">
+      <div class="form-group" style="flex:1;">
+        <label for="sheetUrl">URL CSV Google Sheet (Responses Google Form)</label>
+        <input type="text" id="sheetUrl" placeholder="Tampal pautan CSV Google Sheet di sini" />
+      </div>
+      <button class="btn-secondary" id="btnImportSheet">Import dari Google Sheet</button>
+    </div>
+
+    <p class="note">
+      • Struktur CSV: <code>tarikh,masa,keluarga,mangsa,dewasaL,dewasaP,kanakL,kanakP,bayiL,bayiP,weL,weP,okuL,okuP,ibuMengandung,catatan</code><br/>
+      • Untuk Google Form: sambungkan ke Google Sheet, ubah nama lajur pada baris pertama ikut struktur di atas, kemudian gunakan pautan <strong>export?format=csv</strong>.
+    </p>
+  </section>
+
+  <!-- Borang Rekod Baharu (Mangsa) -->
+  <section class="card">
+    <h2>Tambah / Kemas Kini Rekod PPS (Mangsa)</h2>
+    <small>Rekod terbaru akan digunakan sebagai status semasa.</small>
+
+    <form id="recordForm">
+      <div class="form-group">
+        <label for="tarikh">Tarikh</label>
+        <input type="date" id="tarikh" required />
+      </div>
+      <div class="form-group">
+        <label for="masa">Masa</label>
+        <input type="time" id="masa" required />
+      </div>
+      <div class="form-group">
+        <label for="keluarga">Jumlah Keluarga (KIR)</label>
+        <input type="number" id="keluarga" min="0" required />
+      </div>
+      <div class="form-group">
+        <label for="mangsa">Jumlah Mangsa (orang)</label>
+        <input type="number" id="mangsa" min="0" required />
+      </div>
+
+      <div class="form-group">
+        <label for="dewasaL">Dewasa L</label>
+        <input type="number" id="dewasaL" min="0" />
+      </div>
+      <div class="form-group">
+        <label for="dewasaP">Dewasa P</label>
+        <input type="number" id="dewasaP" min="0" />
+      </div>
+      <div class="form-group">
+        <label for="kanakL">Kanak-kanak L</label>
+        <input type="number" id="kanakL" min="0" />
+      </div>
+      <div class="form-group">
+        <label for="kanakP">Kanak-kanak P</label>
+        <input type="number" id="kanakP" min="0" />
+      </div>
+
+      <div class="form-group">
+        <label for="bayiL">Bayi L</label>
+        <input type="number" id="bayiL" min="0" />
+      </div>
+      <div class="form-group">
+        <label for="bayiP">Bayi P</label>
+        <input type="number" id="bayiP" min="0" />
+      </div>
+
+      <div class="form-group">
+        <label for="weL">Warga Emas L</label>
+        <input type="number" id="weL" min="0" />
+      </div>
+      <div class="form-group">
+        <label for="weP">Warga Emas P</label>
+        <input type="number" id="weP" min="0" />
+      </div>
+      <div class="form-group">
+        <label for="okuL">OKU L</label>
+        <input type="number" id="okuL" min="0" />
+      </div>
+      <div class="form-group">
+        <label for="okuP">OKU P</label>
+        <input type="number" id="okuP" min="0" />
+      </div>
+      <div class="form-group">
+        <label for="ibuMengandung">Ibu Mengandung</label>
+        <input type="number" id="ibuMengandung" min="0" />
+      </div>
+
+      <div class="form-group" style="grid-column: 1 / -1;">
+        <label for="catatan">Catatan</label>
+        <textarea id="catatan" placeholder="Contoh: Kemaskini 23.11.2025 / 2.45PM"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">Simpan Rekod Mangsa</button>
+        <button type="button" class="btn-ghost" id="btnFillNow">Tarikh & Masa Semasa</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Senarai & Kronologi Mangsa -->
+  <section class="card">
+    <h2>Kronologi Rekod PPS (Mangsa)</h2>
+    <div class="filter-row">
+      <div class="form-group">
+        <label for="filterDateFrom">Tarikh Dari</label>
+        <input type="date" id="filterDateFrom" />
+      </div>
+      <div class="form-group">
+        <label for="filterDateTo">Tarikh Hingga</label>
+        <input type="date" id="filterDateTo" />
+      </div>
+      <button class="btn-secondary" id="btnApplyFilter">Tapis</button>
+      <button class="btn-ghost" id="btnClearFilter">Reset Tapis</button>
+      <span class="muted">Rekod disusun mengikut kronologi tarikh & masa.</span>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th class="sticky-col">Tarikh / Masa</th>
+            <th>Keluarga</th>
+            <th>Mangsa</th>
+            <th>Dewasa L</th>
+            <th>Dewasa P</th>
+            <th>Kanak L</th>
+            <th>Kanak P</th>
+            <th>Bayi L</th>
+            <th>Bayi P</th>
+            <th>WE L</th>
+            <th>WE P</th>
+            <th>OKU L</th>
+            <th>OKU P</th>
+            <th>Ibu Mengandung</th>
+            <th>Catatan</th>
+          </tr>
+        </thead>
+        <tbody id="recordsTableBody">
+          <!-- Rekod akan dijana oleh JS -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- REKOD LAWATAN / PELAWAT -->
+  <section class="card">
+    <h2>Rekod Lawatan / Kunjungan Pelawat PPS</h2>
+    <small>Rekod kehadiran agensi kerajaan, NGO, sukarelawan dan pelawat rasmi sepanjang PPS beroperasi.</small>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <strong>Jumlah Lawatan</strong>
+        <span id="summaryLawatan">0</span>
+        <small>Bilangan kali lawatan direkod</small>
+      </div>
+      <div class="summary-card">
+        <strong>Agensi Terlibat</strong>
+        <span id="summaryAgensi">0</span>
+        <small>Bilangan agensi unik</small>
+      </div>
+      <div class="summary-card">
+        <strong>Lawatan Terakhir</strong>
+        <span id="summaryLawatanLast">-</span>
+        <small id="summaryLawatanLastDetail">Tiada rekod lagi</small>
+      </div>
+    </div>
+
+    <form id="visitForm">
+      <div class="form-group">
+        <label for="visitTarikh">Tarikh Lawatan</label>
+        <input type="date" id="visitTarikh" required />
+      </div>
+      <div class="form-group">
+        <label for="visitMasa">Masa Lawatan</label>
+        <input type="time" id="visitMasa" required />
+      </div>
+      <div class="form-group">
+        <label for="visitOrganisasi">Nama Agensi / Organisasi</label>
+        <input type="text" id="visitOrganisasi" placeholder="Contoh: KKM – Sektor Kaunseling" required />
+      </div>
+      <div class="form-group">
+        <label for="visitKategori">Kategori</label>
+        <select id="visitKategori" required>
+          <option value="">Pilih...</option>
+          <option>Kerajaan</option>
+          <option>Agensi Berkanun</option>
+          <option>NGO</option>
+          <option>Sukarelawan</option>
+          <option>Individu VIP</option>
+          <option>Lain-lain</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="visitUnit">Unit / Sektor / Bahagian</label>
+        <input type="text" id="visitUnit" placeholder="Contoh: Sektor Kaunseling, Kesihatan Awam" />
+      </div>
+      <div class="form-group">
+        <label for="visitJenis">Jenis Lawatan</label>
+        <select id="visitJenis" required>
+          <option value="">Pilih...</option>
+          <option>Pemantauan</option>
+          <option>Sumbangan / Bantuan</option>
+          <option>Program / Aktiviti</option>
+          <option>Taklimat / Ceramah</option>
+          <option>Kesihatan / Kaunseling</option>
+          <option>Lain-lain</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="visitBilHadir">Bil. Wakil Hadir</label>
+        <input type="number" id="visitBilHadir" min="0" />
+      </div>
+      <div class="form-group">
+        <label for="visitPegawai">Nama Pegawai / PIC</label>
+        <input type="text" id="visitPegawai" placeholder="Contoh: En. Ahmad, Dr. Noraini" />
+      </div>
+
+      <div class="form-group" style="grid-column: 1 / -1;">
+        <label for="visitCatatan">Catatan Ringkas</label>
+        <textarea id="visitCatatan" placeholder="Contoh: Program saringan kesihatan & sesi kaunseling."></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">Simpan Rekod Lawatan</button>
+        <button type="button" class="btn-ghost" id="btnVisitFillNow">Tarikh & Masa Semasa</button>
+      </div>
+    </form>
+
+    <div class="filter-row" style="margin-top:0.75rem;">
+      <div class="form-group">
+        <label for="visitFilterFrom">Tarikh Dari</label>
+        <input type="date" id="visitFilterFrom" />
+      </div>
+      <div class="form-group">
+        <label for="visitFilterTo">Tarikh Hingga</label>
+        <input type="date" id="visitFilterTo" />
+      </div>
+      <button class="btn-secondary" id="btnVisitApplyFilter">Tapis Lawatan</button>
+      <button class="btn-ghost" id="btnVisitClearFilter">Reset Tapis Lawatan</button>
+    </div>
+
+    <div class="filter-row">
+      <div class="form-group">
+        <label for="visitCsvFile">Import CSV Rekod Lawatan</label>
+        <input type="file" id="visitCsvFile" accept=".csv" />
+      </div>
+      <button class="btn-secondary" id="btnVisitImportCsv">Import CSV Lawatan</button>
+      <button class="btn-secondary" id="btnVisitExportCsv">Eksport CSV Lawatan</button>
+      <button class="btn-danger" id="btnVisitClearAll">Padam Semua Rekod Lawatan</button>
+    </div>
+
+    <p class="note">
+      Struktur CSV (lawatan): <code>tarikh,masa,organisasi,kategori,unit,jenis,bilHadir,pegawai,catatan</code>
+    </p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th class="sticky-col">Tarikh / Masa</th>
+            <th>Organisasi</th>
+            <th>Kategori</th>
+            <th>Unit / Sektor</th>
+            <th>Jenis Lawatan</th>
+            <th>Bil. Wakil</th>
+            <th>Pegawai / PIC</th>
+            <th>Catatan</th>
+          </tr>
+        </thead>
+        <tbody id="visitsTableBody">
+          <!-- Rekod lawatan akan dijana oleh JS -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+  const STORAGE_KEY = "ppsPusatRekod";
+  const CAPACITY_KEY = "ppsPusatKapasiti";
+  const VISIT_KEY = "ppsPusatLawatan";
+
+  /* ---------- UTILITI MANGSA ---------- */
+  function loadRecords() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    try {
+      const data = JSON.parse(raw);
+      return Array.isArray(data) ? data : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveRecords(records) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+  }
+
+  function loadCapacity() {
+    const val = localStorage.getItem(CAPACITY_KEY);
+    return val ? parseInt(val, 10) || 0 : 0;
+  }
+
+  function saveCapacity(cap) {
+    localStorage.setItem(CAPACITY_KEY, String(cap || 0));
+  }
+
+  function toDateTime(record) {
+    return new Date(record.tarikh + "T" + (record.masa || "00:00"));
+  }
+
+  function renderRecords() {
+    const tbody = document.getElementById("recordsTableBody");
+    const records = loadRecords();
+    const from = document.getElementById("filterDateFrom").value;
+    const to = document.getElementById("filterDateTo").value;
+
+    let filtered = records.slice();
+
+    if (from) {
+      const fromDate = new Date(from + "T00:00");
+      filtered = filtered.filter(r => toDateTime(r) >= fromDate);
+    }
+    if (to) {
+      const toDate = new Date(to + "T23:59");
+      filtered = filtered.filter(r => toDateTime(r) <= toDate);
+    }
+
+    filtered.sort((a, b) => toDateTime(a) - toDateTime(b));
+
+    tbody.innerHTML = "";
+
+    if (filtered.length === 0) {
+      const tr = document.createElement("tr");
+      const td = document.createElement("td");
+      td.colSpan = 15;
+      td.textContent = "Tiada rekod lagi.";
+      td.style.textAlign = "center";
+      td.style.color = "#6b7280";
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+      renderSummary(null);
+      return;
+    }
+
+    filtered.forEach(rec => {
+      const tr = document.createElement("tr");
+
+      const tdDate = document.createElement("td");
+      tdDate.className = "sticky-col";
+      tdDate.textContent = `${rec.tarikh} ${rec.masa || ""}`.trim();
+      tr.appendChild(tdDate);
+
+      function tdNum(val) {
+        const td = document.createElement("td");
+        td.textContent = val === null || val === undefined || val === "" ? "-" : val;
+        return td;
+      }
+
+      tr.appendChild(tdNum(rec.keluarga));
+      tr.appendChild(tdNum(rec.mangsa));
+      tr.appendChild(tdNum(rec.dewasaL));
+      tr.appendChild(tdNum(rec.dewasaP));
+      tr.appendChild(tdNum(rec.kanakL));
+      tr.appendChild(tdNum(rec.kanakP));
+      tr.appendChild(tdNum(rec.bayiL));
+      tr.appendChild(tdNum(rec.bayiP));
+      tr.appendChild(tdNum(rec.weL));
+      tr.appendChild(tdNum(rec.weP));
+      tr.appendChild(tdNum(rec.okuL));
+      tr.appendChild(tdNum(rec.okuP));
+      tr.appendChild(tdNum(rec.ibuMengandung));
+
+      const tdCatatan = document.createElement("td");
+      tdCatatan.textContent = rec.catatan || "-";
+      tdCatatan.style.textAlign = "left";
+      tr.appendChild(tdCatatan);
+
+      tbody.appendChild(tr);
+    });
+
+    const latest = filtered[filtered.length - 1];
+    renderSummary(latest);
+  }
+
+  function renderSummary(latest) {
+    const ids = [
+      "summaryKeluarga","summaryMangsa","summaryDewasa",
+      "summaryDewasaL","summaryDewasaP","summaryKanakBayi",
+      "summaryKanakL","summaryKanakP","summaryBayi",
+      "summaryWE","summaryOKU","summaryIbu","summaryKhas"
+    ];
+    ids.forEach(id => document.getElementById(id).textContent = "-");
+
+    const capacity = loadCapacity();
+    const capText = document.getElementById("summaryCapText");
+    const capFill = document.getElementById("capacityFill");
+    const capPercent = document.getElementById("capacityPercent");
+
+    if (!latest) {
+      capText.textContent = capacity ? `${capacity} orang` : "Belum ditetapkan";
+      capFill.style.width = "0%";
+      capPercent.textContent = "0% penggunaan";
+      // clear kad jumlah total
+      document.getElementById("summaryTotalMangsa").textContent = "-";
+      document.getElementById("summaryTotalDewasa").textContent = "-";
+      document.getElementById("summaryTotalKanak").textContent = "-";
+      document.getElementById("summaryTotalBayi").textContent = "-";
+      document.getElementById("summaryTotalKhas").textContent = "-";
+      return;
+    }
+
+    const toNum = v => parseInt(v, 10) || 0;
+
+    const keluarga = toNum(latest.keluarga);
+    const mangsa = toNum(latest.mangsa);
+    const dewasaL = toNum(latest.dewasaL);
+    const dewasaP = toNum(latest.dewasaP);
+    const kanakL = toNum(latest.kanakL);
+    const kanakP = toNum(latest.kanakP);
+    const bayiL = toNum(latest.bayiL);
+    const bayiP = toNum(latest.bayiP);
+    const weL = toNum(latest.weL);
+    const weP = toNum(latest.weP);
+    const okuL = toNum(latest.okuL);
+    const okuP = toNum(latest.okuP);
+    const ibu = toNum(latest.ibuMengandung);
+
+    const dewasa = dewasaL + dewasaP;
+    const kanak = kanakL + kanakP;
+    const bayi = bayiL + bayiP;
+    const we = weL + weP;
+    const oku = okuL + okuP;
+
+    document.getElementById("summaryKeluarga").textContent = keluarga;
+    document.getElementById("summaryMangsa").textContent = mangsa;
+    document.getElementById("summaryDewasa").textContent = dewasa;
+    document.getElementById("summaryDewasaL").textContent = dewasaL;
+    document.getElementById("summaryDewasaP").textContent = dewasaP;
+    document.getElementById("summaryKanakBayi").textContent = kanak + bayi;
+    document.getElementById("summaryKanakL").textContent = kanakL;
+    document.getElementById("summaryKanakP").textContent = kanakP;
+    document.getElementById("summaryBayi").textContent = bayi;
+    document.getElementById("summaryWE").textContent = we;
+    document.getElementById("summaryOKU").textContent = oku;
+    document.getElementById("summaryIbu").textContent = ibu;
+    document.getElementById("summaryKhas").textContent = we + oku + ibu;
+
+    // Kad jumlah total (lebih jelas)
+    document.getElementById("summaryTotalMangsa").textContent = mangsa;
+    document.getElementById("summaryTotalDewasa").textContent = dewasa;
+    document.getElementById("summaryTotalKanak").textContent = kanak;
+    document.getElementById("summaryTotalBayi").textContent = bayi;
+    document.getElementById("summaryTotalKhas").textContent = we + oku + ibu;
+
+    capText.textContent = capacity ? `${capacity} orang` : "Belum ditetapkan";
+
+    if (capacity > 0 && mangsa > 0) {
+      const percent = Math.round((mangsa / capacity) * 100);
+      const safePercent = Math.min(percent, 130);
+      capFill.style.width = Math.min(safePercent, 100) + "%";
+      capPercent.textContent = `${percent}% penggunaan`;
+    } else {
+      capFill.style.width = "0%";
+      capPercent.textContent = "0% penggunaan";
+    }
+  }
+
+  function handleFormSubmit(e) {
+    e.preventDefault();
+    const form = document.getElementById("recordForm");
+
+    const rec = {
+      id: Date.now(),
+      tarikh: document.getElementById("tarikh").value,
+      masa: document.getElementById("masa").value,
+      keluarga: form.keluarga.value,
+      mangsa: form.mangsa.value,
+      dewasaL: form.dewasaL.value,
+      dewasaP: form.dewasaP.value,
+      kanakL: form.kanakL.value,
+      kanakP: form.kanakP.value,
+      bayiL: form.bayiL.value,
+      bayiP: form.bayiP.value,
+      weL: form.weL.value,
+      weP: form.weP.value,
+      okuL: form.okuL.value,
+      okuP: form.okuP.value,
+      ibuMengandung: form.ibuMengandung.value,
+      catatan: form.catatan.value.trim()
+    };
+
+    if (!rec.tarikh || !rec.masa) {
+      alert("Sila isi tarikh dan masa.");
+      return;
+    }
+
+    const records = loadRecords();
+    records.push(rec);
+    saveRecords(records);
+    renderRecords();
+
+    alert("Rekod mangsa berjaya disimpan.");
+    form.catatan.value = "";
+  }
+
+  function handleSaveCapacity() {
+    const val = parseInt(document.getElementById("capacityInput").value, 10) || 0;
+    saveCapacity(val);
+    renderRecords();
+    alert("Kapasiti PPS disimpan.");
+  }
+
+  function handleClearAll() {
+    if (!confirm("Padam semua rekod mangsa PPS dari peranti ini?")) return;
+    saveRecords([]);
+    renderRecords();
+  }
+
+  function handleFillNow() {
+    const now = new Date();
+    const pad = n => String(n).padStart(2,"0");
+    const d = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+    const t = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    document.getElementById("tarikh").value = d;
+    document.getElementById("masa").value = t;
+  }
+
+  /* ------ PARSE CSV MANGSA (diguna untuk file & Google Sheet) ------ */
+  function parseRecordsCsv(text) {
+    const lines = text.split(/\r?\n/).filter(l => l.trim() !== "");
+    if (lines.length < 2) return [];
+
+    const header = lines[0].split(",");
+    const idx = name => header.indexOf(name);
+
+    const out = [];
+    for (let i = 1; i < lines.length; i++) {
+      const line = lines[i];
+      const cols = line.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/);
+
+      const rec = {
+        id: Date.now() + i,
+        tarikh: cols[idx("tarikh")] || "",
+        masa: cols[idx("masa")] || "",
+        keluarga: cols[idx("keluarga")] || "",
+        mangsa: cols[idx("mangsa")] || "",
+        dewasaL: cols[idx("dewasaL")] || "",
+        dewasaP: cols[idx("dewasaP")] || "",
+        kanakL: cols[idx("kanakL")] || "",
+        kanakP: cols[idx("kanakP")] || "",
+        bayiL: cols[idx("bayiL")] || "",
+        bayiP: cols[idx("bayiP")] || "",
+        weL: cols[idx("weL")] || "",
+        weP: cols[idx("weP")] || "",
+        okuL: cols[idx("okuL")] || "",
+        okuP: cols[idx("okuP")] || "",
+        ibuMengandung: cols[idx("ibuMengandung")] || "",
+        catatan: (cols[idx("catatan")] || "").replace(/^"|"$/g,"").replace(/""/g,'"')
+      };
+      if (rec.tarikh) out.push(rec);
+    }
+    return out;
+  }
+
+  function handleExportCsv() {
+    const records = loadRecords();
+    if (records.length === 0) {
+      alert("Tiada rekod mangsa untuk dieksport.");
+      return;
+    }
+    const header = [
+      "tarikh","masa","keluarga","mangsa",
+      "dewasaL","dewasaP","kanakL","kanakP",
+      "bayiL","bayiP","weL","weP",
+      "okuL","okuP","ibuMengandung","catatan"
+    ];
+    const rows = [header.join(",")];
+
+    records.sort((a,b) => toDateTime(a) - toDateTime(b));
+
+    records.forEach(r => {
+      const row = [
+        r.tarikh || "",
+        r.masa || "",
+        r.keluarga || "",
+        r.mangsa || "",
+        r.dewasaL || "",
+        r.dewasaP || "",
+        r.kanakL || "",
+        r.kanakP || "",
+        r.bayiL || "",
+        r.bayiP || "",
+        r.weL || "",
+        r.weP || "",
+        r.okuL || "",
+        r.okuP || "",
+        r.ibuMengandung || "",
+        (r.catatan || "").replace(/"/g,'""')
+      ];
+      row[row.length-1] = `"${row[row.length-1]}"`;
+      rows.push(row.join(","));
+    });
+
+    const csvContent = rows.join("\n");
+    const blob = new Blob([csvContent], {type:"text/csv;charset=utf-8;"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "rekod_pps_mangsa_skcm.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function handleImportCsv() {
+    const fileInput = document.getElementById("csvFile");
+    const file = fileInput.files[0];
+    if (!file) {
+      alert("Sila pilih fail CSV terlebih dahulu.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = e => {
+      const extra = parseRecordsCsv(e.target.result);
+      const records = loadRecords();
+      saveRecords(records.concat(extra));
+      renderRecords();
+      alert("Import CSV rekod mangsa selesai.");
+      fileInput.value = "";
+    };
+    reader.readAsText(file);
+  }
+
+  function handleImportSheet() {
+    const url = document.getElementById("sheetUrl").value.trim();
+    if (!url) {
+      alert("Sila tampal URL CSV Google Sheet terlebih dahulu.");
+      return;
+    }
+    fetch(url)
+      .then(r => {
+        if (!r.ok) throw new Error("Ralat muat turun CSV");
+        return r.text();
+      })
+      .then(text => {
+        const extra = parseRecordsCsv(text);
+        if (extra.length === 0) {
+          alert("Tiada rekod dijumpai atau struktur lajur tidak sepadan.");
+          return;
+        }
+        const records = loadRecords();
+        saveRecords(records.concat(extra));
+        renderRecords();
+        alert("Import dari Google Sheet selesai. Rekod telah ditambah.");
+      })
+      .catch(() => alert("Tidak dapat akses URL CSV. Pastikan pautan betul dan 'Anyone with the link' dibenarkan."));
+  }
+
+  /* ---------- UTILITI LAWATAN ---------- */
+  function loadVisits() {
+    const raw = localStorage.getItem(VISIT_KEY);
+    if (!raw) return [];
+    try {
+      const data = JSON.parse(raw);
+      return Array.isArray(data) ? data : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveVisits(visits) {
+    localStorage.setItem(VISIT_KEY, JSON.stringify(visits));
+  }
+
+  function visitDateTime(v) {
+    return new Date(v.tarikh + "T" + (v.masa || "00:00"));
+  }
+
+  function renderVisits() {
+    const tbody = document.getElementById("visitsTableBody");
+    const visits = loadVisits();
+    const from = document.getElementById("visitFilterFrom").value;
+    const to = document.getElementById("visitFilterTo").value;
+
+    let filtered = visits.slice();
+
+    if (from) {
+      const fromDate = new Date(from + "T00:00");
+      filtered = filtered.filter(v => visitDateTime(v) >= fromDate);
+    }
+    if (to) {
+      const toDate = new Date(to + "T23:59");
+      filtered = filtered.filter(v => visitDateTime(v) <= toDate);
+    }
+
+    filtered.sort((a,b) => visitDateTime(a) - visitDateTime(b));
+
+    tbody.innerHTML = "";
+
+    if (filtered.length === 0) {
+      const tr = document.createElement("tr");
+      const td = document.createElement("td");
+      td.colSpan = 8;
+      td.textContent = "Tiada rekod lawatan lagi.";
+      td.style.textAlign = "center";
+      td.style.color = "#6b7280";
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+      renderVisitSummary([]);
+      return;
+    }
+
+    filtered.forEach(v => {
+      const tr = document.createElement("tr");
+
+      const tdDate = document.createElement("td");
+      tdDate.className = "sticky-col";
+      tdDate.textContent = `${v.tarikh} ${v.masa || ""}`.trim();
+      tr.appendChild(tdDate);
+
+      function tdText(val) {
+        const td = document.createElement("td");
+        td.textContent = val && val !== "" ? val : "-";
+        td.style.textAlign = "left";
+        return td;
+      }
+      function tdNum(val) {
+        const td = document.createElement("td");
+        td.textContent = val && val !== "" ? val : "-";
+        td.style.textAlign = "right";
+        return td;
+      }
+
+      tr.appendChild(tdText(v.organisasi));
+      tr.appendChild(tdText(v.kategori));
+      tr.appendChild(tdText(v.unit));
+      tr.appendChild(tdText(v.jenis));
+      tr.appendChild(tdNum(v.bilHadir));
+      tr.appendChild(tdText(v.pegawai));
+      tr.appendChild(tdText(v.catatan));
+
+      tbody.appendChild(tr);
+    });
+
+    renderVisitSummary(filtered);
+  }
+
+  function renderVisitSummary() {
+    const allVisits = loadVisits();
+    const total = allVisits.length;
+    const agensiSet = new Set(allVisits.map(v => (v.organisasi || "").trim()).filter(Boolean));
+
+    document.getElementById("summaryLawatan").textContent = total;
+    document.getElementById("summaryAgensi").textContent = agensiSet.size;
+
+    if (allVisits.length === 0) {
+      document.getElementById("summaryLawatanLast").textContent = "-";
+      document.getElementById("summaryLawatanLastDetail").textContent = "Tiada rekod lagi";
+      return;
+    }
+
+    allVisits.sort((a,b) => visitDateTime(a) - visitDateTime(b));
+    const last = allVisits[allVisits.length - 1];
+
+    document.getElementById("summaryLawatanLast").textContent =
+      `${last.tarikh} ${last.masa || ""}`.trim();
+
+    const org = last.organisasi || "-";
+    const jenis = last.jenis || "-";
+    document.getElementById("summaryLawatanLastDetail").textContent =
+      `${org} (${jenis})`;
+  }
+
+  function handleVisitFormSubmit(e) {
+    e.preventDefault();
+    const form = document.getElementById("visitForm");
+
+    const visit = {
+      id: Date.now(),
+      tarikh: document.getElementById("visitTarikh").value,
+      masa: document.getElementById("visitMasa").value,
+      organisasi: form.visitOrganisasi.value.trim(),
+      kategori: form.visitKategori.value,
+      unit: form.visitUnit.value.trim(),
+      jenis: form.visitJenis.value,
+      bilHadir: form.visitBilHadir.value,
+      pegawai: form.visitPegawai.value.trim(),
+      catatan: form.visitCatatan.value.trim()
+    };
+
+    if (!visit.tarikh || !visit.masa || !visit.organisasi || !visit.kategori || !visit.jenis) {
+      alert("Sila lengkapkan sekurang-kurangnya tarikh, masa, organisasi, kategori dan jenis lawatan.");
+      return;
+    }
+
+    const visits = loadVisits();
+    visits.push(visit);
+    saveVisits(visits);
+    renderVisits();
+
+    alert("Rekod lawatan berjaya disimpan.");
+    form.visitCatatan.value = "";
+  }
+
+  function handleVisitFillNow() {
+    const now = new Date();
+    const pad = n => String(n).padStart(2,"0");
+    const d = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+    const t = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    document.getElementById("visitTarikh").value = d;
+    document.getElementById("visitMasa").value = t;
+  }
+
+  function handleVisitExportCsv() {
+    const visits = loadVisits();
+    if (visits.length === 0) {
+      alert("Tiada rekod lawatan untuk dieksport.");
+      return;
+    }
+
+    const header = [
+      "tarikh","masa","organisasi","kategori",
+      "unit","jenis","bilHadir","pegawai","catatan"
+    ];
+    const rows = [header.join(",")];
+
+    visits.sort((a,b) => visitDateTime(a) - visitDateTime(b));
+
+    visits.forEach(v => {
+      const row = [
+        v.tarikh || "",
+        v.masa || "",
+        v.organisasi || "",
+        v.kategori || "",
+        v.unit || "",
+        v.jenis || "",
+        v.bilHadir || "",
+        v.pegawai || "",
+        (v.catatan || "").replace(/"/g,'""')
+      ];
+      row[row.length-1] = `"${row[row.length-1]}"`;
+      rows.push(row.join(","));
+    });
+
+    const csvContent = rows.join("\n");
+    const blob = new Blob([csvContent], {type:"text/csv;charset=utf-8;"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "rekod_pps_lawatan_skcm.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function handleVisitImportCsv() {
+    const fileInput = document.getElementById("visitCsvFile");
+    const file = fileInput.files[0];
+    if (!file) {
+      alert("Sila pilih fail CSV lawatan terlebih dahulu.");
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = e => {
+      const text = e.target.result;
+      const lines = text.split(/\r?\n/).filter(l => l.trim() !== "");
+      if (lines.length < 2) {
+        alert("Fail CSV tiada data.");
+        return;
+      }
+
+      const header = lines[0].split(",");
+      const idx = name => header.indexOf(name);
+      const visits = loadVisits();
+
+      for (let i=1;i<lines.length;i++) {
+        const line = lines[i];
+        const cols = line.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/);
+        const v = {
+          id: Date.now()+i,
+          tarikh: cols[idx("tarikh")] || "",
+          masa: cols[idx("masa")] || "",
+          organisasi: cols[idx("organisasi")] || "",
+          kategori: cols[idx("kategori")] || "",
+          unit: cols[idx("unit")] || "",
+          jenis: cols[idx("jenis")] || "",
+          bilHadir: cols[idx("bilHadir")] || "",
+          pegawai: cols[idx("pegawai")] || "",
+          catatan: (cols[idx("catatan")] || "").replace(/^"|"$/g,"").replace(/""/g,'"')
+        };
+        if (v.tarikh && v.organisasi) visits.push(v);
+      }
+
+      saveVisits(visits);
+      renderVisits();
+      alert("Import CSV rekod lawatan selesai.");
+      fileInput.value = "";
+    };
+    reader.readAsText(file);
+  }
+
+  function handleVisitClearAll() {
+    if (!confirm("Padam semua rekod lawatan PPS dari peranti ini?")) return;
+    saveVisits([]);
+    renderVisits();
+  }
+
+  /* ---------- INIT ---------- */
+  function init() {
+    handleFillNow();
+    handleVisitFillNow();
+
+    const cap = loadCapacity();
+    if (cap) document.getElementById("capacityInput").value = cap;
+
+    // Mangsa
+    document.getElementById("recordForm").addEventListener("submit", handleFormSubmit);
+    document.getElementById("btnSaveCapacity").addEventListener("click", handleSaveCapacity);
+    document.getElementById("btnClearAll").addEventListener("click", handleClearAll);
+    document.getElementById("btnFillNow").addEventListener("click", handleFillNow);
+    document.getElementById("btnExportCsv").addEventListener("click", handleExportCsv);
+    document.getElementById("btnImportCsv").addEventListener("click", handleImportCsv);
+    document.getElementById("btnImportSheet").addEventListener("click", handleImportSheet);
+    document.getElementById("btnApplyFilter").addEventListener("click", renderRecords);
+    document.getElementById("btnClearFilter").addEventListener("click", () => {
+      document.getElementById("filterDateFrom").value = "";
+      document.getElementById("filterDateTo").value = "";
+      renderRecords();
+    });
+
+    // Lawatan
+    document.getElementById("visitForm").addEventListener("submit", handleVisitFormSubmit);
+    document.getElementById("btnVisitFillNow").addEventListener("click", handleVisitFillNow);
+    document.getElementById("btnVisitApplyFilter").addEventListener("click", renderVisits);
+    document.getElementById("btnVisitClearFilter").addEventListener("click", () => {
+      document.getElementById("visitFilterFrom").value = "";
+      document.getElementById("visitFilterTo").value = "";
+      renderVisits();
+    });
+    document.getElementById("btnVisitExportCsv").addEventListener("click", handleVisitExportCsv);
+    document.getElementById("btnVisitImportCsv").addEventListener("click", handleVisitImportCsv);
+    document.getElementById("btnVisitClearAll").addEventListener("click", handleVisitClearAll);
+
+    renderRecords();
+    renderVisits();
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
